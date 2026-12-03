@@ -1,0 +1,690 @@
+/* =========================================================
+   Корея. Путеводитель — адаптивная версия
+   Подход: mobile-first (базовые стили — для маленьких экранов,
+   дальше расширяем через min-width media queries)
+   ========================================================= */
+
+:root {
+  --accent: rgba(255, 214, 51, 0.95);
+  --bg: rgba(40, 40, 40, 0.97);
+  --panel: rgba(255, 255, 255, 0.06);
+  --header-h: 60px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  font-family: Arial, Helvetica, sans-serif;
+  color: rgba(255, 255, 255, 0.85);
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.accent {
+  color: var(--accent);
+}
+
+/* ---------- Шапка ---------- */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  background: rgba(15, 15, 15, 0.884);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 8px;
+}
+
+.sticky {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.sticky h4 {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.3;
+  cursor: pointer;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.sticky h4:hover {
+  color: var(--accent);
+}
+
+/* бургер виден только на мобильных */
+.burger {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 26px;
+  height: 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+.burger span {
+  display: block;
+  height: 2px;
+  width: 100%;
+  background: white;
+  border-radius: 2px;
+}
+
+.head {
+  display: none;
+  flex-direction: column;
+  width: 100%;
+  gap: 4px;
+  padding-top: 8px;
+}
+.head.open {
+  display: flex;
+}
+.head p {
+  margin: 0;
+}
+.head p a {
+  display: block;
+  padding: 8px 4px;
+  font-size: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.head p a:hover {
+  color: var(--accent);
+}
+
+/* ---------- Баннер / герой ---------- */
+.banner {
+  position: relative;
+  width: 100%;
+  height: 62vh;
+  min-height: 480px;
+  overflow: hidden;
+  margin-top: var(--header-h);
+}
+.banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.15),
+    rgba(0, 0, 0, 0.55)
+  );
+}
+.banner img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.center {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  top: 50%;
+  transform: translateY(-50%);
+  max-width: 620px;
+  z-index: 2;
+}
+.center h1 {
+  color: white;
+  font-size: clamp(30px, 8vw, 56px);
+  margin: 8px 0;
+  line-height: 1.1;
+}
+.center p {
+  margin: 4px 0;
+}
+.center p:first-child {
+  font-size: clamp(14px, 3vw, 18px);
+}
+.center p:last-child {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: clamp(14px, 2.6vw, 19px);
+  max-width: 90%;
+}
+
+/* ---------- Полоса статистики ---------- */
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  background-color: #c0272d;
+  padding: 14px 10px;
+  margin-bottom: 60px;
+  text-align: center;
+}
+.line h3 {
+  color: white;
+  font-size: 14px;
+  margin: 6px 14px;
+  font-weight: 600;
+}
+
+/* ---------- Контейнер контента ---------- */
+.content {
+  width: 92%;
+  margin: auto;
+}
+
+.section-title {
+  color: white;
+  font-size: clamp(26px, 6vw, 40px);
+  margin-bottom: 4px;
+}
+.section-subtitle {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: clamp(18px, 4vw, 30px);
+  margin-top: 0;
+}
+.intro {
+  font-size: 16px;
+  max-width: 640px;
+}
+
+/* ---------- Маршруты ---------- */
+.routes {
+  margin-bottom: 70px;
+}
+.route {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  color: rgba(255, 255, 255, 0.85);
+}
+.route1,
+.route2,
+.route3,
+.route4 {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  transition: background-color 0.2s ease;
+}
+.route1:hover,
+.route2:hover,
+.route3:hover,
+.route4:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+.route1 h3,
+.route2 h3,
+.route3 h3,
+.route4 h3 {
+  color: white;
+  margin: 6px 0;
+}
+
+.name {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.name h2 {
+  font-size: 32px;
+  color: rgba(255, 255, 255, 0.35);
+  margin: 0;
+}
+.days {
+  color: var(--accent) !important;
+  font-size: 14px !important;
+}
+
+.line2 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.line2 p {
+  font-size: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 4px 8px;
+  border-radius: 20px;
+  margin: 0;
+}
+
+/* ---------- Города / галерея ---------- */
+.city {
+  margin-bottom: 70px;
+}
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  font-weight: bold;
+}
+.line3 {
+  border-radius: 6px;
+  overflow: hidden;
+}
+.photo1,
+.photo2,
+.photo3,
+.photo4 {
+  position: relative;
+  height: 260px;
+  background-position: center;
+  background-size: cover;
+  transition: transform 0.4s ease;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.photo1:hover, .photo2:hover, .photo3:hover, .photo4:hover {
+    transform: scale(1.2);
+    z-index: 2;
+}
+
+.photo1::after, .photo2::after, .photo3::after, .photo4::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.4);
+}
+
+.photo1 {
+  background-image: url(image/Kengu.avif);
+}
+.photo2 {
+  background-image: url(image/Seul.avif);
+}
+.photo3 {
+  background-image: url(image/Pusan.avif);
+}
+.photo4 {
+  background-image: url(image/Jejy.avif);
+}
+
+.text1,
+.text2,
+.text3,
+.text4 {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  color: white;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+  z-index: 1;
+}
+.text1,
+.text2 {
+  top: 16px;
+}
+.text3,
+.text4 {
+  bottom: 16px;
+}
+.text1 p,
+.text2 p,
+.text3 p,
+.text4 p {
+  width: 100%;
+  font-size: 13px;
+  font-weight: normal;
+  margin: 6px 0;
+}
+.text1 em,
+.text2 em,
+.text3 em,
+.text4 em {
+  font-size: 18px;
+}
+
+/* ---------- Времена года ---------- */
+.seasons {
+  margin-bottom: 70px;
+}
+.years {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.years p {
+  flex: 1 1 auto;
+  min-width: 80px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 12px 8px;
+  text-align: center;
+  background-color: var(--panel);
+  color: white;
+  cursor: pointer;
+  margin: 0;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+.season-tab.active {
+  font-weight: bold;
+  color: #111;
+}
+
+.year {
+  display: flex;
+  flex-direction: column;
+  margin-top: 16px;
+}
+.year img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.texts {
+  padding: 16px 4px 0;
+  color: inherit;
+}
+.texts h2 {
+  margin: 0 0 4px;
+  font-size: 26px;
+}
+.texts p {
+  color: rgba(255, 255, 255, 0.85);
+  margin: 6px 0 0;
+  width: 100%;
+}
+
+/* ---------- Достопримечательности ---------- */
+.attractions {
+  margin-bottom: 70px;
+}
+.rows {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.row {
+  width: 100%;
+  color: rgba(255, 255, 255, 0.75);
+}
+.attraction img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 8px;
+  transition: transform 0.4s ease;
+}
+.row:hover .attraction img {
+  transform: scale(1.08);
+}
+.attraction {
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+/* ---------- Еда ---------- */
+.eats {
+  margin-bottom: 70px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 30px;
+}
+.eat-lead {
+  display: block;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: clamp(22px, 6vw, 34px);
+  margin: -6px 0 8px;
+}
+.eat1 img {
+  width: 100%;
+  border-radius: 8px;
+  margin-top: 12px;
+}
+.eat {
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 10px 0;
+}
+.eat h3 {
+  margin: 4px 0;
+}
+.eat h3 span {
+  color: white;
+}
+.eat p {
+  margin: 4px 0 10px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* ---------- Футер ---------- */
+footer {
+  position: relative;
+}
+.foterbanner {
+  position: relative;
+  width: 100%;
+}
+.foterbanner img {
+  width: 100%;
+  height: 86vh;
+  min-height: 260px;
+  object-fit: cover;
+  display: block;
+}
+.end {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.35);
+  top: -700px;
+}
+.end h2 {
+  color: white;
+  font-size: clamp(24px, 6vw, 40px);
+  margin: 6px 0;
+}
+.end p:last-child {
+  max-width: 480px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.theEnd {
+  margin: 20px auto;
+  width: 92%;
+  padding: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+}
+.one span {
+  color: white;
+}
+.two {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  justify-content: center;
+}
+.two p {
+  margin: 0;
+  font-size: 13px;
+}
+.two p:hover {
+  color: var(--accent);
+  cursor: pointer;
+}
+.three p {
+  margin: 0;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* =========================================================
+   Планшет и выше — от 700px
+   ========================================================= */
+@media (min-width: 700px) {
+  .content {
+    width: 88%;
+  }
+  .route {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .rows .row {
+    width: calc(50% - 10px);
+  }
+  .eats {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .photo1,
+  .photo3 {
+    height: 300px;
+  }
+  .photo2,
+  .photo4 {
+    height: 300px;
+  }
+}
+
+/* =========================================================
+   Десктоп — от 1000px
+   ========================================================= */
+@media (min-width: 1000px) {
+  :root {
+    --header-h: 68px;
+  }
+
+  .sticky {
+    padding: 14px 40px;
+    flex-wrap: nowrap;
+  }
+  .sticky h4 {
+    font-size: 16px;
+    flex: 0 0 auto;
+  }
+  .burger {
+    display: none;
+  }
+  .head {
+    display: flex !important;
+    flex-direction: row;
+    width: auto;
+    gap: 26px;
+    padding-top: 0;
+  }
+  .head p a {
+    border-top: none;
+    padding: 4px 0;
+    position: relative;
+  }
+  .head p a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0;
+    height: 2px;
+    background: var(--accent);
+    transition: width 0.25s ease;
+  }
+  .head p a:hover::after {
+    width: 100%;
+  }
+
+  .content {
+    width: 70%;
+  }
+
+  .rows .row {
+    width: calc(25% - 15px);
+  }
+
+  /* Бенто-сетка городов на десктопе */
+  .gallery {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 260px 260px 200px;
+    grid-template-areas:
+      "a b"
+      "c b"
+      "d b";
+    gap: 20px;
+  }
+  .photo1 {
+    grid-area: a;
+    height: 100%;
+  }
+  .photo2 {
+    grid-area: b;
+    height: 100%;
+  }
+  .photo3 {
+    grid-area: c;
+    height: 100%;
+  }
+  .photo4 {
+    grid-area: d;
+    height: 100%;
+  }
+  .text1 p,
+  .text2 p,
+  .text3 p,
+  .text4 p {
+    font-size: 14px;
+  }
+  .text1 p:last-child,
+  .text2 p:last-child {
+    width: 75%;
+  }
+  .text3 p:last-child,
+  .text4 p:last-child {
+    width: 70%;
+  }
+
+  /* Времена года — фото и текст в паре */
+  .year {
+    position: relative;
+    display: block;
+    margin-top: 24px;
+  }
+  .year img {
+    height: 460px;
+  }
+  .texts {
+    position: absolute;
+    top: 40px;
+    left: 40px;
+    max-width: 420px;
+    padding: 24px 28px;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 14px;
+  }
+}
