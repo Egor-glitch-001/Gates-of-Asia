@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Врата Востока — путеводители по Корее, Китаю и Японии</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&family=Noto+Serif+SC:wght@500;600;700&family=Noto+Serif+JP:wght@500;600;700&family=Manrope:wght@400;500;700;800&family=IBM+Plex+Mono:wght@500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="shortcut icon" href="KoJaCh.png" type="image/x-icon" />
+    <style>
+      :root {
+        --ink: #15130f;
+        --ink-2: #1e1b16;
+        --paper: #f3ead8;
+        --paper-dim: rgba(243, 234, 216, 0.68);
+        --brass: #b98a3e;
+        --kr-red: #d43b4c;
+        --kr-blue: #2e5aa8;
+        --cn-red: #d5484a;
+        --cn-gold: #e9b949;
+        --jp-red: #d1394f;
+        --jp-indigo: #4d6aa8;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: var(--ink);
+        color: var(--paper);
+        font-family: "Manrope", Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+      }
+      a:focus-visible,
+      button:focus-visible {
+        outline: 2px solid var(--brass);
+        outline-offset: 3px;
+      }
+
+      /* ---------- nav ---------- */
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 18px 28px;
+        background: rgba(21, 19, 15, 0.86);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid rgba(185, 138, 62, 0.22);
+      }
+      .wordmark {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        font-family: "Noto Serif KR", serif;
+        font-size: 17px;
+        letter-spacing: 0.02em;
+      }
+      .wordmark .mark {
+        font-size: 22px;
+        color: var(--brass);
+        font-weight: 600;
+      }
+      .nav-links {
+        display: flex;
+        gap: 22px;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--paper-dim);
+      }
+      .nav-links a {
+        text-decoration: none;
+      }
+      .nav-links a:hover {
+        color: var(--paper);
+      }
+
+      /* ---------- hero ---------- */
+      .hero {
+        max-width: 720px;
+        margin: 64px auto 40px;
+        padding: 0 24px;
+        text-align: center;
+      }
+      .eyebrow {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12px;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--brass);
+        margin: 0 0 16px;
+      }
+      .hero h1 {
+        font-family: "Noto Serif KR", serif;
+        font-weight: 600;
+        font-size: clamp(30px, 5.2vw, 50px);
+        line-height: 1.25;
+        margin: 0 0 18px;
+      }
+      .hero p {
+        color: var(--paper-dim);
+        font-size: 16px;
+        line-height: 1.6;
+        max-width: 520px;
+        margin: 0 auto;
+      }
+
+      /* ---------- triptych ---------- */
+      .triptych {
+        display: flex;
+        flex-direction: column;
+      }
+      @media (min-width: 860px) {
+        .triptych {
+          flex-direction: row;
+          height: 620px;
+        }
+      }
+
+      .gate {
+        position: relative;
+        flex: 1;
+        min-height: 340px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 30px 28px;
+        overflow: hidden;
+        text-decoration: none;
+        color: var(--paper);
+        border-top: 1px solid rgba(255, 255, 255, 0.07);
+        transition:
+          flex-grow 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+          background-color 0.4s ease;
+      }
+      @media (min-width: 860px) {
+        .gate {
+          border-top: none;
+          border-left: 1px solid rgba(255, 255, 255, 0.07);
+        }
+        .gate:first-child {
+          border-left: none;
+        }
+        .gate:hover {
+          flex-grow: 1.35;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .gate {
+          transition: none;
+        }
+      }
+
+      .gate .motif {
+        position: absolute;
+        inset: 0;
+        opacity: 0.14;
+        pointer-events: none;
+      }
+      .gate.korea {
+        background: linear-gradient(190deg, var(--ink-2), #26100f 130%);
+      }
+      .gate.china {
+        background: linear-gradient(190deg, var(--ink-2), #271210 130%);
+      }
+      .gate.japan {
+        background: linear-gradient(190deg, var(--ink-2), #0f1626 130%);
+      }
+
+      .gate.korea .motif {
+        background-image:
+          radial-gradient(
+            circle at 30% 30%,
+            var(--kr-red) 0 30px,
+            transparent 31px
+          ),
+          radial-gradient(
+            circle at 70% 70%,
+            var(--kr-blue) 0 30px,
+            transparent 31px
+          );
+        background-size: 110px 110px;
+      }
+      .gate.china .motif {
+        background-image:
+          repeating-linear-gradient(
+            45deg,
+            rgba(255, 255, 255, 0.5) 0 2px,
+            transparent 2px 22px
+          ),
+          repeating-linear-gradient(
+            -45deg,
+            rgba(255, 255, 255, 0.5) 0 2px,
+            transparent 2px 22px
+          );
+      }
+      .gate.japan .motif {
+        background-image: repeating-radial-gradient(
+          circle at 50% 130%,
+          transparent 0 16px,
+          rgba(255, 255, 255, 0.55) 17px 19px,
+          transparent 20px 38px
+        );
+      }
+
+      .gate .glyph {
+        position: relative;
+        font-size: clamp(58px, 8.5vw, 108px);
+        line-height: 1;
+        font-weight: 600;
+        margin: 0;
+      }
+      .gate.korea .glyph {
+        font-family: "Noto Serif KR", serif;
+        color: var(--kr-red);
+      }
+      .gate.china .glyph {
+        font-family: "Noto Serif SC", serif;
+        color: var(--cn-red);
+      }
+      .gate.japan .glyph {
+        font-family: "Noto Serif JP", serif;
+        color: var(--jp-red);
+      }
+
+      .gate .name {
+        position: relative;
+        font-weight: 800;
+        font-size: 21px;
+        letter-spacing: 0.02em;
+        margin-top: 16px;
+      }
+      .gate .tagline {
+        position: relative;
+        font-size: 14px;
+        color: var(--paper-dim);
+        margin-top: 8px;
+        max-width: 300px;
+        line-height: 1.5;
+      }
+      .gate .tags {
+        position: relative;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 18px;
+      }
+      .gate .tags span {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 11px;
+        padding: 4px 9px;
+        border: 1px solid rgba(243, 234, 216, 0.28);
+        border-radius: 20px;
+        color: var(--paper-dim);
+      }
+      .gate .cta {
+        position: relative;
+        margin-top: 22px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12px;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--paper);
+      }
+      .gate .cta svg {
+        width: 14px;
+        height: 14px;
+        transition: transform 0.3s ease;
+      }
+      .gate:hover .cta svg {
+        transform: translateX(4px);
+      }
+
+      .gate.soon {
+        cursor: default;
+        filter: grayscale(0.35);
+      }
+      .gate.soon .glyph,
+      .gate.soon .name {
+        opacity: 0.6;
+      }
+      .gate.soon .cta {
+        color: var(--paper-dim);
+      }
+      .gate.soon .cta svg {
+        display: none;
+      }
+
+      /* ---------- about ---------- */
+      .about {
+        max-width: 620px;
+        margin: 76px auto;
+        padding: 0 24px;
+        text-align: center;
+        color: var(--paper-dim);
+        font-size: 15px;
+        line-height: 1.75;
+      }
+      .about b {
+        color: var(--paper);
+        font-weight: 700;
+      }
+      .about .cjk {
+        font-family: "Noto Serif SC", serif;
+        color: var(--brass);
+      }
+
+      /* ---------- footer ---------- */
+      footer {
+        border-top: 1px solid rgba(185, 138, 62, 0.2);
+        padding: 26px 28px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        font-size: 12px;
+        color: var(--paper-dim);
+      }
+      footer .wordmark {
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="wordmark"><span class="mark">東</span> Врата Востока</div>
+      <div class="nav-links">
+        <a href="#gates">Страны</a>
+        <a href="#about">О проекте</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">Восточная Азия · путеводители</p>
+      <h1>Выберите свои врата</h1>
+      <p>
+        Корея, Китай и Япония — разные истории, но один вход. Откройте панель
+        нужной страны, чтобы перейти к полному путеводителю: маршруты, города,
+        кухня и сезоны.
+      </p>
+    </section>
+
+    <section class="triptych" id="gates">
+      <a class="gate korea" href="Korea/guideKorea.html">
+        <span class="motif"></span>
+        <p class="glyph" lang="ko">한국</p>
+        <p class="name">КОРЕЯ</p>
+        <p class="tagline">
+          Неон и пятивековые дворцы соседствуют на одной улице.
+        </p>
+        <div class="tags">
+          <span>5 регионов</span><span>4 сезона</span
+          ><span>17 объектов ЮНЕСКО</span>
+        </div>
+        <span class="cta">
+          Открыть путеводитель
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </span>
+      </a>
+
+      <a class="gate china" href="China/guideChina.html">
+        <span class="motif"></span>
+        <p class="glyph" lang="zh">中国</p>
+        <p class="name">КИТАЙ</p>
+        <p class="tagline">Империя, которая не помещается в один маршрут.</p>
+        <div class="tags">
+          <span>34 провинции</span><span>57 объектов ЮНЕСКО</span
+          ><span>5000 лет истории</span>
+        </div>
+        <span class="cta"
+          >Открыть путеводитель
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </span>
+      </a>
+
+      <a class="gate japan" href="Japan/guideJapan.html">
+        <span class="motif"></span>
+        <p class="glyph" lang="ja">日本</p>
+        <p class="name">ЯПОНИЯ</p>
+        <p class="tagline">Точность традиции и тишина храмов.</p>
+        <div class="tags">
+          <span>47 префектур</span><span>4 острова</span
+          ><span>1300 лет истории</span>
+        </div>
+        <span class="cta"
+          >Открыть путеводитель
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </span>
+      </a>
+    </section>
+
+    <section class="about" id="about">
+      <p>
+        В корейском, китайском и японском есть общий знак —
+        <span class="cjk">門</span> — он значит «врата». Три соседних языка, три разных мира за
+        одной дверью. Все три путеводителя уже готовы: маршруты, города, сезоны
+        и кухня — <b>выбирайте страну и начинайте собирать чемодан.</b>
+      </p>
+    </section>
+
+    <footer>
+      <div class="wordmark"><span class="mark">東</span> Врата Востока</div>
+      <div>© 2026</div>
+    </footer>
+  </body>
+</html>
